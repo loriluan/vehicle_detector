@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>车辆识别 Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>路口车辆识别</h1>
+    <p class="subtitle">上传路口照片，通义千问 VL 自动识别南北/东西方向车辆数量</p>
+
+    <div class="card upload-card">
+      <h2>上传图片</h2>
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="img-input" accept="image/*" hidden />
+        <div id="upload-placeholder">
+          <div class="upload-icon">📷</div>
+          <p>点击或拖拽图片到此处</p>
+          <p class="hint-small">支持 JPG、PNG、WEBP</p>
+        </div>
+        <img id="preview-img" class="hidden" alt="预览" />
+      </div>
+
+      <div class="controls-row">
+        <select id="vl-model">
+          <option value="qwen-vl-max">qwen-vl-max（最准）</option>
+          <option value="qwen-vl-plus">qwen-vl-plus（较快）</option>
+        </select>
+        <button id="detect-btn" class="btn-primary" disabled>识别车辆数</button>
+      </div>
+
+      <p id="status-msg" class="status hidden"></p>
+      <p id="error-msg"  class="error  hidden"></p>
+      <p id="raw-msg"    class="raw    hidden"></p>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="count-row">
+        <div class="count-card ns">
+          <div class="count-icon">↕</div>
+          <div class="count-label">南北方向</div>
+          <div class="count-value" id="ns-count">--</div>
+          <div class="count-unit">辆</div>
+        </div>
+        <div class="count-card ew">
+          <div class="count-icon">↔</div>
+          <div class="count-label">东西方向</div>
+          <div class="count-value" id="ew-count">--</div>
+          <div class="count-unit">辆</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>交通状况分析</h2>
+        <div id="analysis-rows"></div>
+      </div>
+
+      <div class="card bar-card">
+        <h2>车流量对比</h2>
+        <div id="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <h2>结论</h2>
+        <p id="conclusion"></p>
+      </div>
+
+      <div class="card">
+        <h2>红绿灯配时模拟</h2>
+        <div class="tl-row">
+          <div class="tl-group">
+            <div class="tl-dir-label">南北方向</div>
+            <div class="tl-box">
+              <div class="tl-light tl-red"    id="tl-ns-red"></div>
+              <div class="tl-light tl-yellow" id="tl-ns-yellow"></div>
+              <div class="tl-light tl-green"  id="tl-ns-green"></div>
+            </div>
+            <div class="tl-countdown" id="tl-ns-count">--</div>
+            <div class="tl-phase-label" id="tl-ns-phase">--</div>
+            <div class="tl-alloc">绿灯分配：<span id="tl-ns-sec">--</span> 秒</div>
+          </div>
+          <div class="tl-group">
+            <div class="tl-dir-label">东西方向</div>
+            <div class="tl-box">
+              <div class="tl-light tl-red"    id="tl-ew-red"></div>
+              <div class="tl-light tl-yellow" id="tl-ew-yellow"></div>
+              <div class="tl-light tl-green"  id="tl-ew-green"></div>
+            </div>
+            <div class="tl-countdown" id="tl-ew-count">--</div>
+            <div class="tl-phase-label" id="tl-ew-phase">--</div>
+            <div class="tl-alloc">绿灯分配：<span id="tl-ew-sec">--</span> 秒</div>
+          </div>
+        </div>
+        <p class="tl-hint">按车辆比例智能分配配时，周期 90 秒 / 黄灯 3 秒</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

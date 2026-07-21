@@ -1,0 +1,9 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-detector"
+version = "0.1.0"
+description = "路口车辆识别 Demo — 通义千问 VL"
+requires-python = ">=3.8"

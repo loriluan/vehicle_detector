@@ -1,0 +1,220 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  padding: 24px 16px 48px;
+}
+
+.container { max-width: 800px; margin: 0 auto; }
+
+h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+.subtitle { color: #aaa; margin-bottom: 24px; font-size: 0.9rem; }
+
+.card {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px 24px;
+  border: 1px solid #0f3460;
+  margin-bottom: 18px;
+}
+.card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #e0e0e0;
+  border-left: 3px solid #4ade80;
+  padding-left: 10px;
+}
+
+.upload-card h2 { margin-bottom: 12px; }
+
+.upload-area {
+  border: 2px dashed #0f3460;
+  border-radius: 10px;
+  padding: 32px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  margin-bottom: 14px;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-area:hover, .upload-area.drag-over {
+  border-color: #4ade80;
+  background: #0f2a1a;
+}
+.upload-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.upload-area p { color: #aaa; font-size: 0.9rem; }
+.hint-small { font-size: 0.78rem; color: #666; margin-top: 4px; }
+#preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.controls-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.controls-row select {
+  background: #0f3460;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: #ccc;
+  outline: none;
+  cursor: pointer;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #4ade80;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.btn-primary:hover:not(:disabled) { background: #22c55e; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.status { color: #f59e0b; font-size: 0.88rem; margin-top: 6px; }
+.error  { color: #ef4444; font-size: 0.88rem; margin-top: 6px; }
+.raw    { font-size: 0.78rem; color: #666; margin-top: 6px; font-family: monospace; }
+.hidden { display: none; }
+
+/* Result counts */
+.count-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (max-width: 420px) { .count-row { grid-template-columns: 1fr; } }
+
+.count-card {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.count-card.ns { border-top: 3px solid #4ade80; }
+.count-card.ew { border-top: 3px solid #60a5fa; }
+
+.count-icon { font-size: 2rem; margin-bottom: 6px; }
+.count-card.ns .count-icon { color: #4ade80; }
+.count-card.ew .count-icon { color: #60a5fa; }
+
+.count-label { font-size: 0.85rem; color: #888; margin-bottom: 8px; }
+.count-value { font-size: 3rem; font-weight: 800; color: #fff; line-height: 1; }
+.count-card.ns .count-value { color: #4ade80; }
+.count-card.ew .count-value { color: #60a5fa; }
+.count-unit  { font-size: 0.85rem; color: #888; margin-top: 4px; }
+
+/* Analysis rows */
+.analysis-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #0f3460;
+  font-size: 0.88rem;
+}
+.analysis-row:last-child { border-bottom: none; }
+.analysis-label { color: #888; }
+.analysis-value { font-weight: 600; color: #fff; }
+
+.badge-level {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.level-畅通 { background: #d1fae5; color: #065f46; }
+.level-正常 { background: #dbeafe; color: #1e40af; }
+.level-繁忙 { background: #fef3c7; color: #92400e; }
+.level-拥堵 { background: #fee2e2; color: #991b1b; }
+
+/* Bar chart */
+.bar-row { margin-bottom: 14px; }
+.bar-label { font-size: 0.82rem; color: #aaa; margin-bottom: 4px; }
+.bar-track {
+  background: #0f3460;
+  border-radius: 6px;
+  height: 28px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #000;
+  transition: width .6s ease;
+  min-width: 36px;
+}
+.bar-fill.ns { background: #4ade80; }
+.bar-fill.ew { background: #60a5fa; }
+
+/* Traffic light simulation */
+.tl-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.tl-group { text-align: center; flex: 1; }
+.tl-dir-label { font-size: 0.88rem; color: #aaa; margin-bottom: 10px; }
+.tl-box {
+  background: #111;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+  border: 2px solid #333;
+}
+.tl-light {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  opacity: 0.15;
+  transition: opacity .3s, box-shadow .3s;
+}
+.tl-light.active { opacity: 1; }
+.tl-red    { background: #ef4444; }
+.tl-yellow { background: #f59e0b; }
+.tl-green  { background: #4ade80; }
+.tl-red.active    { box-shadow: 0 0 18px #ef4444; }
+.tl-yellow.active { box-shadow: 0 0 18px #f59e0b; }
+.tl-green.active  { box-shadow: 0 0 18px #4ade80; }
+
+.tl-countdown {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.tl-phase-label { font-size: 0.82rem; color: #888; margin-bottom: 6px; }
+.tl-alloc { font-size: 0.8rem; color: #666; }
+.tl-hint  { font-size: 0.78rem; color: #555; text-align: center; margin-top: 4px; }
